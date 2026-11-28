@@ -1,0 +1,24 @@
+name: Check Event Scout
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check application
+        run: |
+          python3 -m unittest -v
+          node --check web/app.js
+          sh -n install.sh
+      - name: Install twice from the checkout
+        run: |
+          ./install.sh
+          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:8042/health && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8042/api/feed > /dev/null
+          echo "keep" > data/installation-check
+          ./install.sh
+          test "$(cat data/installation-check)" = keep
+          grep -q RADAR_BIND radar.env
+          test -f config/sources.json

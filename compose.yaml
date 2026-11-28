@@ -1,0 +1,29 @@
+x-app: &app
+  image: python:3.12-slim
+  working_dir: /app
+  env_file: ./radar.env
+  environment:
+    PYTHONDONTWRITEBYTECODE: "1"
+    PYTHONUNBUFFERED: "1"
+  volumes:
+    - ./radar.py:/app/radar.py:ro
+    - ./sources.py:/app/sources.py:ro
+    - ./web:/app/web:ro
+    - ./config:/app/config:ro
+    - ./data:/app/data
+  restart: unless-stopped
+  init: true
+services:
+  web:
+    <<: *app
+    command: ["python", "radar.py", "serve"]
+    ports:
+      - "${RADAR_BIND:-127.0.0.1}:${RADAR_PORT:-8042}:8042"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8042/health', timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+  jobs:
+    <<: *app
+    command: ["python", "radar.py", "worker"]

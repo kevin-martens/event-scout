@@ -1,0 +1,98 @@
+[
+  {
+    "id": "visit-gent",
+    "name": "Visit Gent",
+    "url": "https://visit.gent.be/nl/agenda",
+    "kind": "gent",
+    "region": "east-flanders",
+    "place": "Gent",
+    "coords": [
+      51.054,
+      3.717
+    ]
+  },
+  {
+    "id": "gent-techno",
+    "name": "PartyPPL · Ghent techno",
+    "url": "https://partyppl.be/en/stad/gent/techno",
+    "kind": "schema",
+    "region": "east-flanders",
+    "place": "Gent",
+    "coords": [
+      51.054,
+      3.717
+    ]
+  },
+  {
+    "id": "gentse-feesten",
+    "name": "Gentse Feesten",
+    "url": "https://gentsefeesten.stad.gent/nl/nieuws",
+    "kind": "gent-news",
+    "region": "east-flanders",
+    "place": "Gent",
+    "coords": [
+      51.054,
+      3.717
+    ]
+  },
+  {
+    "id": "benidorm",
+    "name": "Benidorm City Agenda",
+    "url": "https://www.benidorm.org/es/agenda",
+    "kind": "benidorm",
+    "region": "costa-blanca",
+    "place": "Benidorm",
+    "coords": [
+      38.539,
+      -0.131
+    ]
+  },
+  {
+    "id": "altea",
+    "name": "Altea Cultural",
+    "url": "https://www.alteacultural.com/es/",
+    "kind": "altea",
+    "region": "costa-blanca",
+    "place": "Altea",
+    "coords": [
+      38.599,
+      -0.051
+    ]
+  },
+  {
+    "id": "spring",
+    "name": "Spring Festival Alicante",
+    "url": "https://springalicante.es/",
+    "kind": "watch",
+    "region": "costa-blanca",
+    "place": "Alicante",
+    "coords": [
+      38.345,
+      -0.481
+    ]
+  },
+  {
+    "id": "walibi",
+    "name": "Walibi Halloween",
+    "url": "https://www.walibi.be/halloween-walibi/nl",
+    "kind": "watch",
+    "region": "belgium",
+    "place": "Wavre",
+    "coords": [
+      50.698,
+      4.591
+    ]
+  },
+  {
+    "id": "pairi",
+    "name": "Pairi Daiza Halloween",
+    "url": "https://www.pairidaiza.eu/nl/halloween/",
+    "kind": "watch",
+    "region": "belgium",
+    "place": "Brugelette",
+    "coords": [
+      50.586,
+      3.888
+    ]
+  }
+]
